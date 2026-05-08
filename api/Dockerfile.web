@@ -1,0 +1,25 @@
+FROM python:3.13
+
+# environment
+ENV DATABASE_URL="sqlite+aiosqlite:///./app.db"
+
+# pip
+RUN python3 -m pip install --upgrade pip
+
+# app folder
+WORKDIR /app
+
+
+# install app
+COPY requirements.txt .
+RUN python3 -m pip install --no-cache-dir -r requirements.txt
+RUN python3 -m pip install gunicorn
+
+# copy app
+COPY . .
+
+# expose ports
+EXPOSE 8001
+
+# entrypoint --loop uvloop for more performance
+CMD ["gunicorn", "main:app", "-k", "uvicorn.workers.UvicornWorker", "--workers", "2", "--bind", "0.0.0.0:8001", "--loop", "uvloop"]

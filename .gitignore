@@ -1,0 +1,22 @@
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+.mypy_cache/
+*.egg
+dist/
+build/
+.coverage
+htmlcov/
+*.log
+.ipynb_checkpoints/
+*.swp
+*.swo
+*~
+.DS_Store
