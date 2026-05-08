@@ -14,3 +14,11 @@ AREA51 is a modular monolith for AI experiments. It keeps the backend, notebooks
 
 ## Docs
 - See [fastapi-app/README.md](fastapi-app/README.md) for backend usage.
+
+
+
+# todos
+- hybrid search
+- Reranker (Bert)
+- tavily integration
+- Wiki as source of truth integration
